@@ -1,6 +1,12 @@
 # SLEEP INSIGHTS
 ### Análisis de los hábitos y la calidad del sueño
 
+<p align="center">
+  <a href="https://moterbit.github.io/sleep-insights/">
+    <strong>VISITAR PROYECTO PUBLICADO →</strong>
+  </a>
+</p>
+
 ## Descripción del proyecto
 
 SLEEP INSIGHTS es un proyecto de análisis de datos que explora los hábitos de sueño y su relación con factores como el estrés, la actividad física, la edad y la ocupación.
@@ -23,7 +29,7 @@ Identificar patrones y asociaciones entre los hábitos de sueño y diferentes fa
 - **Dataset:** Sleep Health and Lifestyle Dataset.
 - **Autor:** srisyra02.
 - **Plataforma:** Kaggle.
-- **Enlace:** https://www.kaggle.com/datasets/srisyra02/sleep-health-and-lifestyle-dataset
+- **Enlace:** [Consultar dataset](https://www.kaggle.com/datasets/srisyra02/sleep-health-and-lifestyle-dataset)
 - **Registros:** 374.
 - **Variables originales:** 10.
 
@@ -34,6 +40,7 @@ Identificar patrones y asociaciones entre los hábitos de sueño y diferentes fa
 - ggplot2
 - dplyr
 - GitHub
+- GitHub Pages
 
 ## Estructura del proyecto
 
@@ -41,8 +48,14 @@ Identificar patrones y asociaciones entre los hábitos de sueño y diferentes fa
 |---|---|
 | `Sleep_health_and_lifestyle_dataset.csv` | Dataset original. |
 | `datos_limpios.csv` | Dataset procesado. |
-| `SLEEP_INSIGHTS.R` | Script de análisis en R. |
+| `SLEEP INSIGHTS.R` | Script de análisis en R. |
 | `Gráficos/` | Visualizaciones generadas en RStudio. |
+| `index.html` | Página web del proyecto. |
+
+## Enlaces del proyecto
+
+- **Repositorio:** https://github.com/Moterbit/sleep-insights
+- **Página publicada:** https://moterbit.github.io/sleep-insights/
 
 ## Autor
 
