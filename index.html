@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SLEEP INSIGHTS | Análisis del sueño</title>
+
+<style>
+:root {
+    --background: #0b1120;
+    --surface: #131d30;
+    --surface-light: #1b2940;
+    --primary: #55d6be;
+    --secondary: #83a9ff;
+    --text: #edf3fc;
+    --muted: #9baac0;
+    --border: rgba(255,255,255,0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    padding: 22px 0;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: var(--primary);
+}
+
+.hero {
+    padding: 105px 0 85px;
+    background:
+        radial-gradient(ellipse at top right, rgba(85,214,190,.13), transparent 55%);
+}
+
+.tag {
+    display: inline-block;
+    color: var(--primary);
+    border: 1px solid rgba(85,214,190,.3);
+    background: rgba(85,214,190,.07);
+    border-radius: 30px;
+    padding: 6px 14px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin-bottom: 22px;
+}
+
+h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 680px;
+    font-size: 17px;
+}
+
+section {
+    padding: 75px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.description {
+    color: var(--muted);
+    max-width: 780px;
+    margin-bottom: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 35px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.metric {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.metric-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.questions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.question {
+    background: var(--surface);
+    padding: 22px;
+    border-radius: 10px;
+    border-left: 3px solid var(--primary);
+}
+
+.question p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.chart {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 25px 0;
+}
+
+.chart h3 {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.chart img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    background: white;
+}
+
+.chart-caption {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.findings {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 30px;
+}
+
+.finding {
+    background: var(--surface);
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.finding strong {
+    color: var(--primary);
+    font-size: 22px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.finding p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.tool {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    padding: 9px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.source-box {
+    background: var(--surface);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+.source-box a {
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 35px 0;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+@media(max-width: 750px) {
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav a {
+        margin-left: 0;
+        margin-right: 14px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .questions,
+    .findings {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+}
+
+@media(max-width: 420px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+    <div class="logo">SLEEP INSIGHTS.</div>
+    <div>
+        <a href="#proyecto">Proyecto</a>
+        <a href="#datos">Datos</a>
+        <a href="#resultados">Resultados</a>
+        <a href="#metodologia">Metodología</a>
+    </div>
+</nav>
+</div>
+</header>
+
+<main>
+
+<div class="hero">
+<div class="container">
+    <div class="tag">DATA ANALYSIS PROJECT · 2026</div>
+
+    <h1>Entendiendo el<br><span>sueño.</span></h1>
+
+    <p>
+        Un análisis exploratorio de los hábitos de sueño y su relación
+        con el estrés, la actividad física, la edad y otros factores
+        personales mediante herramientas de ciencia de datos.
+    </p>
+</div>
+</div>
+
+<section id="proyecto">
+<div class="container">
+
+    <div class="section-label">01 / El proyecto</div>
+    <h2>Sobre SLEEP INSIGHTS</h2>
+
+    <p class="description">
+        SLEEP INSIGHTS es un proyecto de análisis de datos que busca
+        identificar patrones y asociaciones entre los hábitos de sueño
+        y diferentes factores personales y de estilo de vida.
+        El estudio utiliza RStudio para procesar información,
+        realizar cálculos estadísticos y desarrollar visualizaciones.
+    </p>
+
+    <div class="section-label">Pregunta principal</div>
+
+    <p class="description">
+        ¿Qué relación existe entre el nivel de estrés, los hábitos
+        de sueño y otros factores personales?
+    </p>
+
+</div>
+</section>
+
+<section id="datos">
+<div class="container">
+
+    <div class="section-label">02 / Datos</div>
+    <h2>El conjunto de datos</h2>
+
+    <p class="description">
+        El análisis utiliza el conjunto de datos Sleep Health and
+        Lifestyle Dataset, obtenido de Kaggle. Contiene información
+        sobre características personales, ocupación, hábitos de sueño
+        y algunos indicadores relacionados con la salud.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <div class="metric">374</div>
+            <div class="metric-label">Registros analizados</div>
+        </div>
+
+        <div class="card">
+            <div class="metric">10</div>
+            <div class="metric-label">Variables originales</div>
+        </div>
+
+        <div class="card">
+            <div class="metric">7.13</div>
+            <div class="metric-label">Horas promedio de sueño</div>
+        </div>
+
+        <div class="card">
+            <div class="metric">7.31</div>
+            <div class="metric-label">Calidad promedio del sueño / 10</div>
+        </div>
+    </div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+    <div class="section-label">03 / Investigación</div>
+    <h2>Preguntas de análisis</h2>
+
+    <div class="questions">
+
+        <div class="question">
+            <h3>Estrés y descanso</h3>
+            <p>¿Cómo se relaciona el estrés con la calidad del sueño?</p>
+        </div>
+
+        <div class="question">
+            <h3>Duración y calidad</h3>
+            <p>¿Qué relación existe entre la duración y la calidad del sueño?</p>
+        </div>
+
+        <div class="question">
+            <h3>Ocupación</h3>
+            <p>¿Cómo varía la calidad del sueño según la ocupación?</p>
+        </div>
+
+        <div class="question">
+            <h3>Índice de masa corporal</h3>
+            <p>¿Existen diferencias en la duración del sueño según el IMC?</p>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<section id="resultados">
+<div class="container">
+
+    <div class="section-label">04 / Visualización</div>
+    <h2>Resultados del análisis</h2>
+
+    <p class="description">
+        Las siguientes visualizaciones fueron elaboradas en RStudio
+        mediante ggplot2 y permiten explorar diferentes asociaciones
+        presentes en los datos.
+    </p>
+
+    <div class="chart">
+        <h3>01. Estrés y calidad del sueño</h3>
+
+        <img src="Gr%C3%A1ficos/grafico_estres_calidad.png"
+             alt="Relación entre estrés y calidad del sueño">
+
+        <p class="chart-caption">
+            Se observa una asociación negativa: a mayor nivel de estrés,
+            la calidad del sueño tiende a disminuir.
+        </p>
+    </div>
+
+    <div class="chart">
+        <h3>02. Calidad del sueño según ocupación</h3>
+
+        <img src="Gr%C3%A1ficos/grafico_calidad_ocupacion.png"
+             alt="Calidad del sueño según ocupación">
+
+        <p class="chart-caption">
+            La distribución de la calidad del sueño presenta variaciones
+            entre los grupos ocupacionales analizados.
+        </p>
+    </div>
+
+    <div class="chart">
+        <h3>03. Duración del sueño según IMC</h3>
+
+        <img src="Gr%C3%A1ficos/grafico_duracion_imc.png"
+             alt="Duración del sueño según categoría de IMC">
+
+        <p class="chart-caption">
+            El grupo Overweight presenta una mediana de duración
+            del sueño inferior a las demás categorías.
+        </p>
+    </div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+    <div class="section-label">05 / Hallazgos</div>
+    <h2>Correlaciones destacadas</h2>
+
+    <p class="description">
+        La matriz de correlación permitió identificar asociaciones
+        entre las variables numéricas del conjunto de datos.
+    </p>
+
+    <div class="findings">
+
+        <div class="finding">
+            <strong>-0.899</strong>
+            <p>Relación entre estrés y calidad del sueño.</p>
+        </div>
+
+        <div class="finding">
+            <strong>+0.883</strong>
+            <p>Relación entre duración y calidad del sueño.</p>
+        </div>
+
+        <div class="finding">
+            <strong>-0.811</strong>
+            <p>Relación entre estrés y duración del sueño.</p>
+        </div>
+
+        <div class="finding">
+            <strong>+0.606</strong>
+            <p>Relación entre edad y presión sistólica.</p>
+        </div>
+
+    </div>
+
+    <p class="description" style="margin-top:25px;">
+        Las correlaciones representan asociaciones estadísticas y
+        no demuestran necesariamente relaciones de causalidad.
+    </p>
+
+</div>
+</section>
+
+<section id="metodologia">
+<div class="container">
+
+    <div class="section-label">06 / Metodología</div>
+    <h2>Herramientas utilizadas</h2>
+
+    <p class="description">
+        El proyecto siguió un proceso de obtención, preparación,
+        análisis y visualización de datos.
+    </p>
+
+    <div class="tools">
+        <span class="tool">R</span>
+        <span class="tool">RStudio</span>
+        <span class="tool">ggplot2</span>
+        <span class="tool">dplyr</span>
+        <span class="tool">Kaggle</span>
+        <span class="tool">GitHub</span>
+    </div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+    <div class="section-label">07 / Fuente</div>
+    <h2>Procedencia de los datos</h2>
+
+    <div class="source-box">
+        <h3>Sleep Health and Lifestyle Dataset</h3>
+        <p>Autor: srisyra02</p>
+        <p>Plataforma: Kaggle</p>
+        <p>
+            <a href="https://www.kaggle.com/datasets/srisyra02/sleep-health-and-lifestyle-dataset"
+               target="_blank" rel="noopener noreferrer">
+                Consultar conjunto de datos original →
+            </a>
+        </p>
+    </div>
+
+</div>
+</section>
+
+<section>
+<div class="container">
+
+    <div class="section-label">08 / Autor</div>
+    <h2>Proyecto académico</h2>
+
+    <p class="description">
+        Desarrollado por <strong>Jesús Adrián Quispe López</strong>,
+        estudiante de ISIL, como parte de un proyecto académico
+        de análisis y visualización de datos.
+    </p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    SLEEP INSIGHTS © 2026 · Proyecto de ciencia de datos · ISIL
+</div>
+</footer>
+
+</body>
+</html>
